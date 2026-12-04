@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# данные и результаты
+data/
+submissions/
+
+# MLflow
+mlflow.db
+mlruns/
+mlartifacts/
+
+# CatBoost пишет сюда логи обучения
+catboost_info/
+
+# Jupyter и секреты
+.ipynb_checkpoints/
+kaggle.json
+.env
