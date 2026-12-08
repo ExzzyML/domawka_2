@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from .config import NUM_COLS
 
 RATIO_COLS = ["CREDIT_INCOME_RATIO", "ANNUITY_INCOME_RATIO", "CREDIT_TERM"]
 
@@ -121,3 +122,6 @@ def build_features(app, aggs):
     X = add_history(X, aggs["prev"], "PREV_CNT", "HAS_PREV")
     X = add_history(X, aggs["inst"], "INST_CNT", "HAS_INST")
     return add_own_features(X)
+
+
+ALL_NUM_COLS = NUM_COLS + RATIO_COLS + HISTORY_COLS + INST_COLS + OWN_COLS
