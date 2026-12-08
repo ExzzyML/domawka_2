@@ -12,8 +12,8 @@ def setup_mlflow():
 
 
 def log_run(run_name, model, flavor, params, valid_auc, fit_seconds,
-            extra_metrics=None, tags=None):
-    """Один запуск = один эксперимент: параметры, метрики и модель."""
+            extra_metrics=None, tags=None, files=None):
+    """Один запуск = один эксперимент: параметры, метрики, файлы и модель."""
     with mlflow.start_run(run_name=run_name):
         mlflow.log_params(params)
         mlflow.log_metric("valid_roc_auc", valid_auc)
@@ -22,6 +22,8 @@ def log_run(run_name, model, flavor, params, valid_auc, fit_seconds,
             mlflow.log_metric(name, value)
         if tags:
             mlflow.set_tags(tags)
+        for path in files or []:
+            mlflow.log_artifact(str(path))
 
         if flavor == "sklearn":
             mlflow.sklearn.log_model(model, name="model",
