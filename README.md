@@ -105,6 +105,6 @@ submissions/               # файлы для отправки на Kaggle (н�
 
 Лучший run по `valid_roc_auc`: **`catboost_tuned`** (valid ROC-AUC 0.7675; параметры: depth 6, learning_rate 0.08, l2_leaf_reg 1; 23 признака после отбора; Kaggle public 0.76829, private 0.75703).
 
-![Лучший запуск в MLflow](../docs/mlflow_best_run.png)
+![Лучший запуск в MLflow](docs/mlflow_best_run.png)
 
-![Артефакты лучшего запуска](../docs/mlflow_best_run_artifacts.png)
+![Артефакты лучшего запуска](docs/mlflow_best_run_artifacts.png)
