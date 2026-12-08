@@ -1,3 +1,7 @@
+import tempfile
+from pathlib import Path
+
+import joblib
 import mlflow
 import mlflow.catboost
 import mlflow.sklearn
@@ -12,8 +16,8 @@ def setup_mlflow():
 
 
 def log_run(run_name, model, flavor, params, valid_auc, fit_seconds,
-            extra_metrics=None, tags=None, files=None):
-    """Один запуск = один эксперимент: параметры, метрики, файлы и модель."""
+            extra_metrics=None, tags=None, files=None, preprocessor=None):
+    """Один запуск = один эксперимент: параметры, метрики, файлы, препроцессор и модель."""
     with mlflow.start_run(run_name=run_name):
         mlflow.log_params(params)
         mlflow.log_metric("valid_roc_auc", valid_auc)
@@ -24,6 +28,13 @@ def log_run(run_name, model, flavor, params, valid_auc, fit_seconds,
             mlflow.set_tags(tags)
         for path in files or []:
             mlflow.log_artifact(str(path))
+
+        if preprocessor is not None:
+            # препроцессор нужен, чтобы модель принимала данные в исходном виде
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "preprocessor.joblib"
+                joblib.dump(preprocessor, path)
+                mlflow.log_artifact(str(path), artifact_path="preprocessor")
 
         if flavor == "sklearn":
             mlflow.sklearn.log_model(model, name="model",
