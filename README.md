@@ -16,11 +16,21 @@
 
 Главный прирост дали новые признаки: на valid +0.0154, на Kaggle public около +0.03. Отбор признаков и подбор гиперпараметров дали разницу в пределах шума (около 0.001). Финальная модель выбрана по valid, а не по лидерборду Kaggle.
 
-Скриншоты проверки на Kaggle: [baseline](docs/kaggle_baseline.png), [признаки](docs/kaggle_features.png), [финальная модель](docs/kaggle_tuned.png).
+Проверка на Kaggle (public / private):
+
+| Baseline | + признаки | Финальная модель |
+|---|---|---|
+| ![baseline](docs/kaggle_baseline.png) | ![признаки](docs/kaggle_features.png) | ![финал](docs/kaggle_tuned.png) |
 
 Сравнение запусков в MLflow:
 
 ![MLflow: сравнение запусков](docs/mlflow_compare.png)
+
+Лучший запуск `catboost_tuned` (параметры и метрики, затем артефакты):
+
+![MLflow: лучший запуск](docs/mlflow_best_run.png)
+
+![MLflow: артефакты лучшего запуска](docs/mlflow_best_run_artifacts.png)
 
 Таблица подбора гиперпараметров (random search, 3-fold CV): [docs/tuning_trials.csv](docs/tuning_trials.csv).
 
@@ -90,3 +100,11 @@ submissions/               # файлы для отправки на Kaggle (н�
 - Ансамбль CatBoost, LightGBM и XGBoost.
 - Адверсариальная валидация (модель, различающая train и test) для борьбы со сдвигом.
 - Более широкий подбор параметров (Optuna) на 5-fold CV.
+
+### Лучший запуск
+
+Лучший run по `valid_roc_auc`: **`catboost_tuned`** (valid ROC-AUC 0.7675; параметры: depth 6, learning_rate 0.08, l2_leaf_reg 1; 23 признака после отбора; Kaggle public 0.76829, private 0.75703).
+
+![Лучший запуск в MLflow](../docs/mlflow_best_run.png)
+
+![Артефакты лучшего запуска](../docs/mlflow_best_run_artifacts.png)
