@@ -69,6 +69,12 @@ submissions/               # файлы для отправки на Kaggle (н�
 - **Отбор признаков.** Встроенная и перестановочная важность, PSI между train и test. Удалены 13 признаков, оставлено 23.
 - **Подбор параметров.** Random search на StratifiedKFold внутри train (test и valid не используются).
 
+## Полезные и бесполезные признаки
+
+- **Полезные.** Пять из восьми самых важных признаков построены нами: `EXT_SOURCE_MEAN` (падение AUC при перемешивании 0.047, с большим отрывом), `CREDIT_TERM`, `CREDIT_GOODS_RATIO`, `INST_PAY_RATIO_MEAN`, `PREV_APPROVED_SHARE`.
+- **Бесполезные.** 13 удалённых: все признаки на основе дохода (`AMT_INCOME_TOTAL`, `CREDIT_INCOME_RATIO`, `ANNUITY_INCOME_RATIO`, `INCOME_PER_CHILD`), флаги и счётчики наличия истории (`HAS_BUREAU`, `HAS_PREV`, `HAS_INST`, `PREV_CNT`), слабые исходные колонки (`NAME_CONTRACT_TYPE`, `CNT_CHILDREN`, `FLAG_OWN_REALTY`), `EMPLOYED_TO_AGE` и флаг аномалии `DAYS_EMPLOYED_ANOM`. Качество при их удалении не изменилось.
+- **Оговорка.** Высокая важность не гарантирует прироста: `EXT_SOURCE_MEAN` сильнейший, но дублирует исходные `EXT_SOURCE_*`, поэтому все собственные признаки вместе добавили всего +0.0002 AUC.
+
 ## Ограничения
 
 - Между train и test есть сдвиг: в test почти только кассовые кредиты (около 99%) и нет длинных сроков. Поэтому оценка на valid не равна оценке на Kaggle.
