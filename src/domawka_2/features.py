@@ -50,3 +50,21 @@ def add_history(df, agg, count_col, flag_name):
     out[count_col] = out[count_col].fillna(0)
     out[flag_name] = (out[count_col] > 0).astype(int)
     return out
+
+
+INST_COLS = ["INST_CNT", "INST_DAYS_LATE_MEAN", "INST_PAY_RATIO_MEAN", "HAS_INST"]
+
+
+def installments_features(inst):
+    tmp = pd.DataFrame({
+        "SK_ID_CURR": inst["SK_ID_CURR"],
+        "DAYS_LATE": inst["DAYS_ENTRY_PAYMENT"] - inst["DAYS_INSTALMENT"],
+        "PAY_RATIO": safe_div(inst["AMT_PAYMENT"], inst["AMT_INSTALMENT"]),
+    })
+    g = tmp.groupby("SK_ID_CURR")
+    out = pd.DataFrame({
+        "INST_CNT": g.size(),
+        "INST_DAYS_LATE_MEAN": g["DAYS_LATE"].mean(),
+        "INST_PAY_RATIO_MEAN": g["PAY_RATIO"].mean(),
+    })
+    return out.reset_index()
