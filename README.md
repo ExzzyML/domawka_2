@@ -1,4 +1,4 @@
-# Home Credit Default Risk: прогноз дефолта без базы данных
+# Home Credit Default Risk: прогноз дефолта
 
 Учебный проект: предсказываем вероятность того, что клиент не вернёт кредит (`TARGET = 1`), по данным соревнования Kaggle [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk). Метрика: **ROC-AUC** на вероятностях. Всё работает на файлах CSV, без базы данных.
 
