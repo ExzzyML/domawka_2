@@ -6,7 +6,7 @@
 
 | Версия | valid ROC-AUC | train ROC-AUC | Kaggle public / private |
 |---|---|---|---|
-| LogReg (baseline) | 0.7376 | – | – |
+| LogReg (baseline) | 0.7376 | 0.7358 | – |
 | CatBoost baseline | 0.7511 | 0.7641 | 0.73829 / 0.72939 |
 | + отношения (ratios) | 0.7600 | 0.7719 | – |
 | + агрегаты истории (bureau, previous, installments) | 0.7665 | 0.7808 | 0.76872 / 0.75611 |
